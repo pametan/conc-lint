@@ -1,0 +1,26 @@
+# Example FCA manifest for a UK fixed-sum personal loan.
+# Illustrative only — not a compliance template. Fill in honestly for your product.
+product:
+  id: personal-loan-v2
+  type: fixed-sum-loan
+  regulators: [FCA]
+
+consumerDuty:
+  targetMarket: { defined: true }
+  fairValueAssessment: { completed: true, date: "2026-01-10" }
+  consumerUnderstanding: { testedComms: true }
+  consumerSupport: { defined: true }
+  vulnerableCustomers: { policy: true }
+
+preContract:
+  adequateExplanations: true
+
+creditAssessment:
+  creditworthiness: { performed: true }
+  affordability: { performed: true }
+
+disclosures:
+  representativeAPR: { present: true, value: 24.9, workedExample: true }
+  totalChargeForCredit: { present: true }
+  fees:
+    - { name: late-payment, amount: 12 }

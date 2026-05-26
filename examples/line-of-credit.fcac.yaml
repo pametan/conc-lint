@@ -1,0 +1,12 @@
+# Example FCAC (Canada) manifest for a line of credit. Illustrative only.
+product:
+  id: personal-loc-v1
+  type: line-of-credit
+  regulators: [FCAC]
+
+disclosures:
+  representativeAPR: { present: true, value: 12.5 }
+  costOfBorrowing: { present: true }
+
+communications:
+  plainLanguage: true

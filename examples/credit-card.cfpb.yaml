@@ -1,0 +1,18 @@
+# Example CFPB (US) manifest for a credit card. Illustrative only.
+product:
+  id: rewards-card-v1
+  type: credit-card
+  regulators: [CFPB]
+
+disclosures:
+  representativeAPR: { present: true, value: 21.99, workedExample: true }
+  totalChargeForCredit: { present: true }
+  fees:
+    - { name: annual-fee, amount: 0 }
+    - { name: late-fee, amount: 30 }
+
+adverseAction:
+  provided: true
+  reasons:
+    - "Insufficient credit history"
+    - "Debt-to-income ratio too high"

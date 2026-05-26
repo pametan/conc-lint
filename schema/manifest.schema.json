@@ -1,0 +1,65 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/pametan/conc-lint/schema/manifest.schema.json",
+  "title": "conc-lint compliance manifest",
+  "description": "A declarative description of a regulated credit product/journey/config. All fields are optional; missing evidence is treated as a finding by the rule packs. This schema is for editor support and reference; conc-lint reads the manifest defensively.",
+  "type": "object",
+  "properties": {
+    "product": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "type": { "type": "string" },
+        "regulators": { "type": "array", "items": { "enum": ["FCA", "CFPB", "FCAC"] } }
+      }
+    },
+    "consumerDuty": {
+      "type": "object",
+      "properties": {
+        "targetMarket": { "type": "object", "properties": { "defined": { "type": "boolean" } } },
+        "fairValueAssessment": { "type": "object", "properties": { "completed": { "type": "boolean" }, "date": { "type": "string" } } },
+        "consumerUnderstanding": { "type": "object", "properties": { "testedComms": { "type": "boolean" } } },
+        "consumerSupport": { "type": "object", "properties": { "defined": { "type": "boolean" } } },
+        "vulnerableCustomers": { "type": "object", "properties": { "policy": { "type": "boolean" } } }
+      }
+    },
+    "disclosures": {
+      "type": "object",
+      "properties": {
+        "representativeAPR": {
+          "type": "object",
+          "properties": {
+            "present": { "type": "boolean" },
+            "value": { "type": "number" },
+            "workedExample": { "type": "boolean" }
+          }
+        },
+        "totalChargeForCredit": { "type": "object", "properties": { "present": { "type": "boolean" } } },
+        "costOfBorrowing": { "type": "object", "properties": { "present": { "type": "boolean" } } },
+        "fees": { "type": "array", "items": { "type": "object" } }
+      }
+    },
+    "creditAssessment": {
+      "type": "object",
+      "properties": {
+        "affordability": { "type": "object", "properties": { "performed": { "type": "boolean" } } },
+        "creditworthiness": { "type": "object", "properties": { "performed": { "type": "boolean" } } }
+      }
+    },
+    "preContract": {
+      "type": "object",
+      "properties": { "adequateExplanations": { "type": "boolean" } }
+    },
+    "adverseAction": {
+      "type": "object",
+      "properties": {
+        "provided": { "type": "boolean" },
+        "reasons": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "communications": {
+      "type": "object",
+      "properties": { "plainLanguage": { "type": "boolean" } }
+    }
+  }
+}
